@@ -20,6 +20,7 @@ jobs:
           flutter pub add image_picker google_mlkit_face_detection tflite_flutter image
           sed -i 's/^flutter:$/flutter:\n  assets:\n    - assets\/emotion.tflite/' pubspec.yaml
           sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 23/' android/app/build.gradle.kts
+          sed -i 's/JavaVersion.VERSION_11/JavaVersion.VERSION_17/g' android/app/build.gradle.kts
           flutter pub get
           flutter build apk --release
       - uses: actions/upload-artifact@v4
